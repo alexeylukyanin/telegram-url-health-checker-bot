@@ -1,0 +1,32 @@
+[Unit]
+Description=Telegram Health Checker Bot
+After=network.target mariadb.service
+Wants=mariadb.service
+
+[Service]
+Type=simple
+User=your_username
+Group=your_group
+WorkingDirectory=/path/to/TelegramHealthCheckerBot
+Environment="PATH=/path/to/TelegramHealthCheckerBot/venv/bin:/usr/local/bin:/usr/bin:/bin"
+
+# Activate virtual environment and run
+ExecStart=/path/to/TelegramHealthCheckerBot/venv/bin/python /path/to/TelegramHealthCheckerBot/main.py
+
+# Restart configuration
+Restart=always
+RestartSec=10
+StartLimitInterval=200
+StartLimitBurst=5
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=telegram-healthchecker
+
+# Security (optional but recommended)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
