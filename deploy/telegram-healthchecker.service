@@ -5,13 +5,13 @@ Wants=mariadb.service
 
 [Service]
 Type=simple
-User=your_username
-Group=your_group
-WorkingDirectory=/path/to/TelegramHealthCheckerBot
-Environment="PATH=/path/to/TelegramHealthCheckerBot/venv/bin:/usr/local/bin:/usr/bin:/bin"
+User=root
+Group=root
+WorkingDirectory=/var/lib/jenkins/workspace/health_checker
+Environment="PATH=/var/lib/jenkins/workspace/health_checker/venv/bin:/usr/local/bin:/usr/bin:/bin"
 
 # Activate virtual environment and run
-ExecStart=/path/to/TelegramHealthCheckerBot/venv/bin/python /path/to/TelegramHealthCheckerBot/main.py
+ExecStart=/var/lib/jenkins/workspace/health_checker/venv/bin/python /var/lib/jenkins/workspace/health_checker/main.py
 
 # Restart configuration
 Restart=always

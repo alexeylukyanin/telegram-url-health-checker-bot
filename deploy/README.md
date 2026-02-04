@@ -9,14 +9,15 @@ This directory contains files for deploying the Telegram Health Checker Bot as a
 
 ## Setup Instructions
 
-### 1. Edit the Service File
+### 1. Verify Service File Paths
 
-Before installing, edit `telegram-healthchecker.service` and update:
+The service file is pre-configured for Jenkins workspace at `/var/lib/jenkins/workspace/health_checker`.
 
-- `User=your_username` - Replace with the user that will run the bot
-- `Group=your_group` - Replace with the user's group
-- `WorkingDirectory=/path/to/TelegramHealthCheckerBot` - Full path to project directory
-- `ExecStart=/path/to/TelegramHealthCheckerBot/venv/bin/python` - Full path to Python in venv
+If deploying to a different location, edit `telegram-healthchecker.service` and update:
+- `User=root` - User that will run the bot (currently set to root)
+- `Group=root` - Group for the user
+- `WorkingDirectory=/var/lib/jenkins/workspace/health_checker` - Project directory path
+- `ExecStart=/var/lib/jenkins/workspace/health_checker/venv/bin/python /var/lib/jenkins/workspace/health_checker/main.py` - Python executable and script path
 
 ### 2. Install the Service
 
@@ -29,13 +30,16 @@ This will:
 - Copy the service file to `/etc/systemd/system/`
 - Reload systemd daemon
 
-### 3. Edit the Installed Service File (if needed)
+### 3. Verify the Installed Service File
 
 ```bash
 sudo nano /etc/systemd/system/telegram-healthchecker.service
 ```
 
-Make sure all paths are correct!
+The paths should already be correct for `/var/lib/jenkins/workspace/health_checker`. If you need to change them, edit here and then run:
+```bash
+sudo systemctl daemon-reload
+```
 
 ### 4. Enable Auto-Start (Optional)
 
@@ -100,6 +104,9 @@ sudo journalctl -u telegram-healthchecker --since today
 
 ## Notes
 
+- The service is configured for Jenkins workspace: `/var/lib/jenkins/workspace/health_checker`
+- The service runs as `root` user (change if needed)
 - The service will automatically restart if it crashes (up to 5 times in 200 seconds)
 - Logs are managed by systemd journald
-- Make sure the .env file exists in the project root directory
+- Make sure the .env file exists in the project root directory (`/var/lib/jenkins/workspace/health_checker/.env`)
+- After installing, you still need to run `sudo systemctl daemon-reload` if you edit the installed service file
