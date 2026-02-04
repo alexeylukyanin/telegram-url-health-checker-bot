@@ -12,9 +12,9 @@ class Config:
     if not BOT_TOKEN:
         raise ValueError("BOT_TOKEN environment variable is required")
     
-    # PostgreSQL Database Configuration
+    # MariaDB/MySQL Database Configuration
     DB_HOST = os.getenv("DB_HOST", "localhost")
-    DB_PORT = int(os.getenv("DB_PORT", "5432"))
+    DB_PORT = int(os.getenv("DB_PORT", "3306"))
     DB_NAME = os.getenv("DB_NAME")
     DB_USER = os.getenv("DB_USER")
     DB_PASSWORD = os.getenv("DB_PASSWORD")
@@ -24,5 +24,5 @@ class Config:
     
     @property
     def database_url(self) -> str:
-        """Construct PostgreSQL async connection URL"""
-        return f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+        """Construct MariaDB/MySQL async connection URL"""
+        return f"mysql+aiomysql://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}?charset=utf8mb4"

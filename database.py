@@ -29,13 +29,13 @@ class URL(Base):
     """URL tracking table"""
     __tablename__ = "urls"
     
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     url = Column(Text, nullable=False, unique=True)
     user_id = Column(BigInteger, nullable=False, index=True)
     check_interval = Column(Integer, nullable=False, default=60)  # seconds
     notification_chat_id = Column(BigInteger, nullable=True)
     is_active = Column(Boolean, nullable=False, default=True)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
     
     # Relationships
     health_checks = relationship("HealthCheck", back_populates="url_obj", cascade="all, delete-orphan")
@@ -46,13 +46,13 @@ class HealthCheck(Base):
     """Health check results table"""
     __tablename__ = "health_checks"
     
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     url_id = Column(Integer, ForeignKey("urls.id", ondelete="CASCADE"), nullable=False, index=True)
     status_code = Column(Integer, nullable=True)
     response_time = Column(Float, nullable=True)  # milliseconds
     is_success = Column(Boolean, nullable=False)
     error_message = Column(Text, nullable=True)
-    checked_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False, index=True)
+    checked_at = Column(DateTime, server_default=func.now(), nullable=False, index=True)
     
     # Relationships
     url_obj = relationship("URL", back_populates="health_checks")
@@ -62,10 +62,10 @@ class CheckFailure(Base):
     """Track consecutive failures for notifications"""
     __tablename__ = "check_failures"
     
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     url_id = Column(Integer, ForeignKey("urls.id", ondelete="CASCADE"), nullable=False, unique=True, index=True)
     failure_count = Column(Integer, nullable=False, default=0)
-    last_notified_at = Column(DateTime(timezone=True), nullable=True)
+    last_notified_at = Column(DateTime, nullable=True)
     
     # Relationships
     url_obj = relationship("URL", back_populates="check_failures")
