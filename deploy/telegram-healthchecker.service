@@ -5,26 +5,18 @@ Wants=mariadb.service
 
 [Service]
 Type=simple
-User=root
-Group=root
-WorkingDirectory=/var/lib/jenkins/workspace/health_checker
-Environment="PATH=/var/lib/jenkins/workspace/health_checker/venv/bin:/usr/local/bin:/usr/bin:/bin"
-
-# Activate virtual environment and run
-ExecStart=/var/lib/jenkins/workspace/health_checker/venv/bin/python /var/lib/jenkins/workspace/health_checker/main.py
-
-# Restart configuration
+User=healthchecker
+Group=healthchecker
+WorkingDirectory=/opt/healthchecker
+EnvironmentFile=-/opt/healthchecker/.env
+ExecStart=/opt/healthchecker/venv/bin/python /opt/healthchecker/main.py
 Restart=always
 RestartSec=10
 StartLimitInterval=200
 StartLimitBurst=5
-
-# Logging
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=telegram-healthchecker
-
-# Security (optional but recommended)
 NoNewPrivileges=true
 PrivateTmp=true
 
