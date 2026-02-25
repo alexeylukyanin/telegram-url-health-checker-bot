@@ -61,12 +61,53 @@ The bot will automatically create the following tables:
 
 ## Usage
 
+### Run locally
+
 1. Start the bot:
 ```bash
 python main.py
 ```
 
 2. Find your bot on Telegram and send `/start` to see available commands.
+
+### Run on a server (systemd)
+
+To run the bot as a systemd service (e.g. on a Linux server) with auto-restart and logging:
+
+- See **[deploy/README.md](deploy/README.md)** for full setup.
+- Use the unit file **`deploy/telegram-healthchecker.service`** and the control script **`deploy/start.sh`** to install, start, stop, and view logs.
+
+Quick reference from the `deploy` directory:
+
+```bash
+./start.sh install   # install the systemd service
+./start.sh enable     # start on boot (optional)
+./start.sh start      # start the bot
+./start.sh logs       # follow logs
+```
+
+### Run with Docker
+
+You can run the bot in a container. Either use an existing MySQL/MariaDB or start everything with Docker Compose.
+
+**Option A: Bot only (external database)**
+
+Build and run (set env vars or use a `.env` file in the same directory):
+
+```bash
+docker build -t telegram-healthchecker .
+docker run --env-file .env -d --name healthchecker telegram-healthchecker
+```
+
+**Option B: Bot + MariaDB with Docker Compose**
+
+```bash
+cp .env.example .env
+# Edit .env: set BOT_TOKEN. For DB_* use DB_NAME=healthchecker, DB_USER=healthchecker, DB_PASSWORD=healthchecker (or override in docker-compose.yml)
+docker compose up -d
+```
+
+Compose starts MariaDB and the bot; the bot waits for the database to be ready. Logs: `docker compose logs -f bot`.
 
 ## Commands
 
